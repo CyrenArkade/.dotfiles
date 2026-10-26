@@ -206,7 +206,14 @@ Config.later(function()
     'https://github.com/saghen/blink.indent',
   })
 
-  require('blink.indent').setup({})
+  require('blink.indent').setup({
+    static = {
+      enabled = vim.env.TERM ~= 'linux' or vim.g.neovide ~= nil
+    },
+    scope = {
+      char = (vim.env.TERM == 'linux' and !vim.g.neovide) and '|' or '▎'
+    },
+  })
 end)
 
 Config.later(function()

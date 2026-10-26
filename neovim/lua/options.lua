@@ -20,6 +20,8 @@ vim.opt.breakindent = true
 vim.opt.list = true
 vim.opt.listchars = 'tab:↦ ,trail:·,nbsp:␣'
 
+require('vim._core.ui2').enable()
+
 -- ===== Misc =====
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
@@ -46,6 +48,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
+-- Neovide-specific options
 if vim.g.neovide then
   vim.o.guifont = "Noto_Sans_Mono:h12"
   vim.g.neovide_normal_opacity = 0.95

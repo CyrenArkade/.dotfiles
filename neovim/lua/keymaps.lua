@@ -6,7 +6,11 @@ vim.keymap.set({'n', 'v', 'o', 'i'}, '<right>', '<nop>')
 vim.keymap.set('n', '<space>', '<nop>')
 vim.keymap.set('v', '<space>', '<nop>')
 
+-- Escape terminal mode
 vim.keymap.set('t', '<C-escape>', [[<C-\><C-n>]])
+
+-- Ctrl+s to save
+vim.keymap.set('n', '<C-s>', '<Cmd>w<CR>')
 
 -- Recenter when moving up/down
 vim.keymap.set('n', '<C-d>', '<C-d>zz')

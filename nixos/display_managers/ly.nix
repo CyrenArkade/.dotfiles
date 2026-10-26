@@ -14,12 +14,13 @@ in {
       enable = true;
       settings = {
         auth_fails = 3;
-        hide_version_string = true;
-        hide_key_hints = true;
         clear_password = true;
         session_log = ".local/state/ly-session.log";
         
         start_cmd = "${ly-startup}";
+
+        corner_top_left = "";
+        corner_bottom_left = "";
 
         bg = "0x00555555";
         fg = "0x00ffffff";

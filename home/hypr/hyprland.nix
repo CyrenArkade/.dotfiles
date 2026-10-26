@@ -141,13 +141,13 @@ in {
         { fingers = 3; direction = "swipe"; mods = "SUPER"; action = "resize"; }
       ];
 
-      curve = [
-        (call ["easeOutQuint"   { type = "bezier"; points = [[0.23 1]    [0.32 1]]; }])
-        (call ["easeInOutCubic" { type = "bezier"; points = [[0.65 0.05] [0.36 1]]; }])
-        (call ["linear"         { type = "bezier"; points = [[0    0]    [1    1]]; }])
-        (call ["almostLinear"   { type = "bezier"; points = [[0.5  0.5]  [0.75 1]]; }])
-        (call ["quick"          { type = "bezier"; points = [[0.15 0]    [0.1  1]]; }])
-        (call ["easy"           { type = "spring"; mass = 1; stiffness = 500; dampening = 32; }])
+      curve = map call [
+        ["easeOutQuint"   { type = "bezier"; points = [[0.23 1]    [0.32 1]]; }]
+        ["easeInOutCubic" { type = "bezier"; points = [[0.65 0.05] [0.36 1]]; }]
+        ["linear"         { type = "bezier"; points = [[0    0]    [1    1]]; }]
+        ["almostLinear"   { type = "bezier"; points = [[0.5  0.5]  [0.75 1]]; }]
+        ["quick"          { type = "bezier"; points = [[0.15 0]    [0.1  1]]; }]
+        ["easy"           { type = "spring"; mass = 1; stiffness = 500; dampening = 32; }]
       ];
 
       animation = [
@@ -279,10 +279,10 @@ in {
         ])
 
         (with_flags { locked = true; } [
-          ["XF86AudioNext"  (exec "playerctl next")]
-          ["XF86AudioPause" (exec "playerctl play-pause")]
-          ["XF86AudioPlay"  (exec "playerctl play-pause")]
-          ["XF86AudioPrev"  (exec "playerctl previous")]
+          ["XF86AudioNext"  (exec "${pkgs.playerctl}/bin/playerctl next")]
+          ["XF86AudioPause" (exec "${pkgs.playerctl}/bin/playerctl play-pause")]
+          ["XF86AudioPlay"  (exec "${pkgs.playerctl}/bin/playerctl play-pause")]
+          ["XF86AudioPrev"  (exec "${pkgs.playerctl}/bin/playerctl previous")]
         ])
 
         (with_flags { repeating = true; locked = true; } [

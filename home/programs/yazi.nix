@@ -168,6 +168,15 @@
     '';
     "yazi/Catppuccin-${cfg.flavor}.tmTheme".source = "${config.catppuccin.sources.bat}/Catppuccin ${lib.toSentenceCase cfg.flavor}.tmTheme";
 
+    "xdg-desktop-portal/hyprland-portals.conf" = {
+      text = ''
+        [preferred]
+        default = hyprland;gtk
+        org.freedesktop.impl.portal.FileChooser = termfilechooser
+      '';
+      recursive = true;
+    };
+
     "xdg-desktop-portal-termfilechooser/config" = {
       text = ''
         [filechooser]

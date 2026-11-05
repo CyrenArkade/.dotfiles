@@ -45,6 +45,14 @@ PanelWindow {
         required property Notification modelData
 
         clip: true
+
+        Timer {
+          interval: notif.modelData.expireTimeout > 0 ? notif.modelData.expireTimeout : 5000
+          running: true
+          onTriggered:{
+            notif.modelData.dismiss()
+          }
+        }
         
         Text {
           text: notif.modelData.summary

@@ -11,11 +11,11 @@ vim.lsp.enable('qmlls')
 
 
 -- look into --query-driver?
--- vim.lsp.config('clangd', {
---   init_options = {
---     fallbackFlags = { "-std=c++23" },
---   },
--- })
+vim.lsp.config('clangd', {
+  init_options = {
+    fallbackFlags = { "-std=c++23" },
+  },
+})
 vim.lsp.enable('clangd')
 
 vim.lsp.config('lua_ls', {

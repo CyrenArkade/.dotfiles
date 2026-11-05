@@ -64,12 +64,18 @@ Item {
         pam.start()
       }
 
-      Component.onCompleted: root.open = 1
+      Component.onCompleted: {
+        root.open = 1
+        ipc.locked()
+      }
     }
   }
 
   IpcHandler {
+    id: ipc
     target: 'lockscreen'
+
+    signal locked()
 
     function lock() {
       root.lock()

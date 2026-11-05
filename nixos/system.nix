@@ -55,11 +55,6 @@
 
   networking.firewall.allowedTCPPorts = [];
 
-  security.pki.caCertificateBlacklist = [
-    "Comodo AAA Services root"
-    "emSign ECC Root CA - G3"
-  ];
-
   # DO NOT CHANGE
   system.stateVersion = "24.11";
 

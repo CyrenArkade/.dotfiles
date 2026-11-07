@@ -129,7 +129,7 @@
     };
     initLua = ''
       require("full-border"):setup({
-        type = ui.Border.PLAIN,
+        set = "rounded",
       })
 
       require("git"):setup()

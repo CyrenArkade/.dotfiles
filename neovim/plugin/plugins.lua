@@ -48,6 +48,7 @@ end)
 Config.later(function()
   vim.pack.add({'https://github.com/sh1Nome/mini-pick-preview.nvim'})
 
+  -- Helpers
   local function choose_all()
     local mappings = MiniPick.get_picker_opts().mappings
     vim.api.nvim_input(mappings.mark_all .. mappings.choose_marked)
@@ -61,9 +62,12 @@ Config.later(function()
 
         for i, item in ipairs(items) do
           if config.eq(item, matches.current) then
-            config.delete(item)
-            table.remove(items, i)
-            break
+            if config.delete(item) then
+              table.remove(items, i)
+              break
+            else
+              return
+            end
           end
         end
 
@@ -76,6 +80,7 @@ Config.later(function()
     }
   end
 
+  -- Open a picker of buffers with delete mappings
   local function pick_buffer()
     MiniPick.builtin.buffers({}, {
       mappings = {
@@ -84,13 +89,14 @@ Config.later(function()
             return buf1.bufnr == buf2.bufnr
           end,
           delete = function(buf)
-            MiniBufremove.delete(buf.bufnr)
+            return MiniBufremove.delete(buf.bufnr)
           end,
         })
       }
     })
   end
 
+  -- Open a picker of sessions with delete mappings
   local AutoSession = require('auto-session')
   local ASLib = require('auto-session.lib')
   local function pick_sessions()
@@ -115,15 +121,16 @@ Config.later(function()
         delete_session = map_delete({
           eq = function(session1, session2)
             return session1.path == session2.path
-        end,
+          end,
           delete = function(session)
-            AutoSession.delete_session_file(session.path, session.display_name)
+            return AutoSession.delete_session_file(session.path, session.display_name)
           end,
         })
       }
     })
   end
 
+  -- Define mini.pick's actual config
   require('mini.pick').setup({
     window = { config = function()
       local width = vim.o.columns < 90 and vim.o.columns or math.min(math.floor(vim.o.columns / 2), 80)

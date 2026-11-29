@@ -322,16 +322,20 @@ in {
       launch = {
         onDispatch = "reset";
         settings.bind = map bind [
+          ["E" (exec "scalc")]
+          ["O" (exec "obs")]
+          ["P" (exec "prismlauncher")]
+
+          ["A" (exec "anki")]
+          ["S" (exec "steam")]
           ["F" (exec "firefox")]
+          ["G" (exec "gimp")]
+
           ["X" (exec "XIVLauncher.Core")]
           ["C" (exec "neovide")]
-          ["G" (exec "gimp")]
           ["V" (exec "vesktop")]
-          ["P" (exec "prismlauncher")]
-          ["O" (exec "obs")]
-          ["S" (exec "steam")]
-          ["E" (exec "scalc")]
           ["M" (exec "mullvad-vpn")]
+
           ["catchall" ''hl.dsp.submap("reset")'']
         ];
       };

@@ -12,6 +12,7 @@
 
     ./cursor.nix
     ./fonts.nix
+    ./ime.nix
     ./use-xdg.nix
   ];
 
@@ -56,6 +57,7 @@
     wl-clipboard
     yad
     
+    anki
     calibre
     cosmic-files
     gimp3

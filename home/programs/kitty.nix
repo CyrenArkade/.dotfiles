@@ -1,6 +1,8 @@
 { ... }:
 
-{
+let
+  scrollback_script = "/home/cyren/.local/share/nvim/site/pack/core/opt/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py";
+in {
   programs.kitty = {
     enable = true;
     settings = {
@@ -14,7 +16,8 @@
       font_size = 12;
     };
     keybindings = {
-      "kitty_mod+f" = "kitten /home/cyren/.local/share/nvim/site/pack/core/opt/kitty-scrollback.nvim/python/kitty_scrollback_nvim.py";
+      "kitty_mod+f" = "kitten ${scrollback_script}";
+      "kitty_mod+g" = "kitten ${scrollback_script} --config ksb_builtin_last_cmd_output";
       "kitty_mod+h" = "";
       "kitty_mod+l" = "";
     };

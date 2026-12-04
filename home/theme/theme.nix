@@ -3,6 +3,7 @@
 {
   home.packages = with pkgs; [
     dconf
+    kdePackages.breeze-icons
 
     # At least one of these is needed on a new system, but not after
     # Which one? who knows.
@@ -29,3 +30,4 @@
   };
   catppuccin.kvantum.enable = true;
 }
+

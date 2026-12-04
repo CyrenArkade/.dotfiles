@@ -203,6 +203,7 @@ in {
         hl.exec_cmd("firefox", { workspace = "2"; })
         hl.exec_cmd("vesktop", { workspace = "3 silent"; })
         hl.exec_cmd("nm-applet")
+        hl.exec_cmd("kitty --single-instance --start-as=hidden")
       '';
 
       bind = map bind (builtins.concatLists [
@@ -216,8 +217,8 @@ in {
           
           ["SUPER + X" ''hl.dsp.submap("launch")'']
 
-          ["SUPER + E" (exec "kitty")]
-          ["SUPER + R" (exec "kitty fish -C y")]
+          ["SUPER + E" (exec "kitty --single-instance")]
+          ["SUPER + R" (exec "kitty --single-instance fish -C y")]
           ["SUPER + V" ''hl.dsp.exec_cmd("kitty ${clipboard-history}/bin/clipboard-history", { float = true, size = {800, 400}, center = true })'']
 
           ["SUPER + K" ''hl.dsp.focus({ direction = "u" })'']
@@ -254,10 +255,10 @@ in {
             local width = 2/3 * monitor.width / monitor.scale
             local height = 0.4 * monitor.height / monitor.scale
 
-            local quake = hl.get_windows({ tag = "quake*" })[1]
+            local quake = hl.get_windows({ class = "quake" })[1]
 
             if quake == nil then
-              hl.exec_cmd("kitty --class quake -o background_opacity=1", { tag = "quake", floating = true, move = {x, y}, size = {width, height} })
+              hl.exec_cmd("kitty --class quake -o background_opacity=1", { floating = true, move = {x, y}, size = {width, height} })
             elseif quake.workspace == hl.get_active_workspace() then
               hl.dispatch(hl.dsp.window.move({ window = quake, workspace = "special:quake", follow = false }))
               hl.dispatch(hl.dsp.window.move({ window = quake, x = x, y = -height/8 }))

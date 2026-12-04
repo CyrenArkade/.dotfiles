@@ -25,11 +25,23 @@ Config.now(function()
 end)
 
 Config.later(function()
-  require('mini.ai').setup({})
   require('mini.move').setup({})
   require('mini.pairs').setup({})
   require('mini.splitjoin').setup({})
   require('mini.surround').setup({})
+
+  require('mini.ai').setup({
+    custom_textobjects = {
+      g = function()
+        local from = { line = 1, col = 1 }
+        local to = {
+          line = vim.fn.line('$'),
+          col = math.max(vim.fn.getline('$'):len(), 1)
+        }
+        return { from = from, to = to }
+      end
+    }
+  })
 
   require('mini.bufremove').setup({})
   vim.keymap.set({ 'n', 'v' }, '<leader>bd', function() MiniBufremove.delete() end)
@@ -82,9 +94,27 @@ Config.later(function()
 
   -- Open a picker of buffers with delete mappings
   local function pick_buffer()
-    MiniPick.builtin.buffers({}, {
+    local cwd = vim.fn.getcwd()
+    local bufs = {}
+    for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+      local name = vim.fs.relpath(cwd, buf.name) or buf.name
+      table.insert(bufs, { text = name, bufnr = buf.bufnr, _lastused = buf.lastused })
+    end
+
+    table.sort(bufs, function(a, b) return a._lastused > b._lastused end)
+
+    MiniPick.start({
+      source = {
+        name = 'Buffers',
+        items = bufs,
+        show = function(buf_id, items, query)
+          return MiniPick.default_show(buf_id, items, query, { show_icons = true })
+        end,
+      },
       mappings = {
-        close_buffer = map_delete({
+        -- For some reason this is sensitive to which name I use????
+        -- ex. del and test work, delete and delete_buffer don't
+        del = map_delete({
           eq = function(buf1, buf2)
             return buf1.bufnr == buf2.bufnr
           end,
@@ -92,7 +122,7 @@ Config.later(function()
             return MiniBufremove.delete(buf.bufnr)
           end,
         })
-      }
+      },
     })
   end
 
@@ -486,5 +516,14 @@ Config.later(function()
   vim.pack.add({'https://github.com/NMAC427/guess-indent.nvim'})
 
   require('guess-indent').setup({})
+end)
+
+Config.later(function()
+  vim.pack.add({'https://github.com/svban/YankAssassin.nvim'})
+
+  require('YankAssassin').setup({
+    auto_normal = true,
+    auto_visual = true,
+  })
 end)
 

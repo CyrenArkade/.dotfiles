@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "YankAssassin.nvim": {
+      "rev": "4074b307bec6bb8c92b59fb3544e3dc3e43fcf6d",
+      "src": "https://github.com/svban/YankAssassin.nvim"
+    },
     "auto-session": {
       "rev": "02a5588f677970a9bc784115c62bef9e5855499b",
       "src": "https://github.com/rmagatti/auto-session"

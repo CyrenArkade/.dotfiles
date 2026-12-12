@@ -20,7 +20,7 @@
 
         hl.window_rule({
           match = { title = "FINAL FANTASY XIV|Pathfinder Wrath Of The Righteous" },
-          hypredge_ignore_constraints = "on",
+          hypredge_ignore_constraints = true,
         })
       end
     '';

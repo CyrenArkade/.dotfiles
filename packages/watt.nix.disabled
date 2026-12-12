@@ -5,13 +5,13 @@
 }:
 
 watt.overrideAttrs (prev: rec {
-  version = "707ae350";
+  version = "6d51861";
 
   src = fetchFromGitHub {
     owner = "notashelf";
     repo = "watt";
-    rev = "707ae3507b995eac6a015d877156aa4c3bc92ecd";
-    hash = "sha256-hPSY5xQ5IziQrmBixtmhvzUHIHl8nIgGzxKBOlAktz8=";
+    rev = "6d51861f2ebc2299c043f420205d5ab9a35f5a7d";
+    hash = "sha256-SEo4QPn+E2yaxXpkA6/JHc4zhJPNW44mJ8+jkzoGxPY=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {

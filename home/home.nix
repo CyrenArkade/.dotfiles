@@ -32,8 +32,9 @@
     gcc
     gdu
     ghostscript
-    img2pdf
     gnumake
+    img2pdf
+    libnotify
     mediainfo
     nix-tree
     nodejs

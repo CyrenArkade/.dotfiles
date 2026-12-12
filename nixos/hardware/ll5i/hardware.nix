@@ -1,8 +1,14 @@
-{  pkgs, ... }:
+{  inputs, pkgs, ... }:
 
 {
   imports = [
+    inputs.watt.nixosModules.watt
     ./hardware-configuration.nix
+  ];
+
+  # Use Watt module from flake input instead of from NixOS
+  disabledModules = [
+    "services/hardware/watt.nix"
   ];
 
   # Not automatically detected

@@ -22,6 +22,11 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    watt = {
+      # url = "github:NotAShelf/watt";
+      url = "path:/home/cyren/dev/rs/watt";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }:

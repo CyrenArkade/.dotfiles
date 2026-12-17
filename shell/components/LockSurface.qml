@@ -43,7 +43,7 @@ WlSessionLockSurface {
     anchors.fill: parent
     
     Image {
-      source: '/home/cyren/.dotfiles/images/illdian.png'
+      source: '/home/cyren/.dotfiles/images/aivazovsky.png'
       anchors.fill: parent
     }
 

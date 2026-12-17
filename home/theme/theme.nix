@@ -3,7 +3,8 @@
 {
   home.packages = with pkgs; [
     dconf
-    kdePackages.breeze-icons
+    # kdePackages.breeze-icons
+    adwaita-icon-theme
 
     # At least one of these is needed on a new system, but not after
     # Which one? who knows.

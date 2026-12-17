@@ -14,7 +14,7 @@ in {
       splash = false;
       wallpaper = {
         monitor = "";
-        path = "${../../images/illdian.png}";
+        path = "${../../images/aivazovsky.png}";
       };
     };
   };

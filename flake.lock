@@ -571,8 +571,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1797015225,
-        "narHash": "sha256-hoyWhwggQ7ckyihE6iLc5mc1t8bVBzXKUjQjxL9pBiI=",
+        "lastModified": 1797193544,
+        "narHash": "sha256-T9h5zKOZquTb2TNygM9Istvu150rgVXkYUOwzB8MDEA=",
         "path": "/home/cyren/dev/rs/watt",
         "type": "path"
       },

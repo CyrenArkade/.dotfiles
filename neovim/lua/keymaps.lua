@@ -20,6 +20,10 @@ vim.keymap.set('n', '<C-u>', '<C-u>zz')
 vim.keymap.set('n', 'p', "p=']")
 vim.keymap.set('n', 'P', "P=']")
 
+-- Go to definition/declaration
+vim.keymap.set('n', 'gd', vim.lsp.buf.definition)
+vim.keymap.set('n', 'gD', vim.lsp.buf.declaration)
+
 -- System-level copy, cut, and paste
 vim.keymap.set({'n', 'v'}, '<leader>y', '"+y', { remap = true })
 vim.keymap.set({'n', 'v'}, '<leader>d', '"+d', { remap = true })

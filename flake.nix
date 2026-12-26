@@ -23,8 +23,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     watt = {
-      # url = "github:NotAShelf/watt";
-      url = "path:/home/cyren/dev/rs/watt";
+      url = "github:NotAShelf/watt";
+      # url = "path:/home/cyren/dev/rs/watt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

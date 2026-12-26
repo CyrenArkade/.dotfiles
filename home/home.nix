@@ -58,7 +58,7 @@
     wl-clipboard
     yad
     
-    anki
+    # anki
     calibre
     cosmic-files
     gimp3
@@ -93,9 +93,7 @@
 
   programs.btop = {
     enable = true;
-    package = pkgs.btop.override {
-      cudaSupport = true;
-    };
+    package = pkgs.btop-cuda;
     settings = {
       disks_filter = "exclude=/nix /home";
     };
@@ -156,9 +154,6 @@
 
   programs.obs-studio = {
     enable = true;
-    package = pkgs.obs-studio.override {
-      cudaSupport = true;
-    };
     plugins = with pkgs.obs-studio-plugins; [
       obs-wayland-hotkeys
     ];

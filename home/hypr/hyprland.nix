@@ -236,6 +236,8 @@ in {
           ["SUPER + SHIFT + A" ''hl.dsp.window.move({ workspace = "e-1" })'']
           ["SUPER + SHIFT + D" ''hl.dsp.window.move({ workspace = "e+1" })'']
 
+          ["mouse:275" "hl.dsp.no_op()"]
+
           ["SUPER + W" ''hl.dsp.workspace.toggle_special("mini")'']
           ["SUPER + S" (lambda ''
             local mini_ws = hl.get_active_special_workspace()

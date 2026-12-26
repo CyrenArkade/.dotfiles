@@ -85,7 +85,7 @@ BarWidget {
     AudioItem {
       node: Pipewire.defaultAudioSource
       name: Pipewire.defaultAudioSource.description
-      icon: Config.asset('audio/microphone.svg')
+      icon: Config.asset(`audio/microphone${(!Pipewire.defaultAudioSource?.audio.muted && Pipewire.defaultAudioSource?.audio.volume) ? '' : '-muted'}.svg`)
       bold: true
     }
 

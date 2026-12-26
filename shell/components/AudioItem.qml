@@ -37,6 +37,8 @@ Loader {
         return root.icon || Quickshell.iconPath(entry.icon, true)
       }
 
+      opacity: root.node.audio.muted ? 0.6 : 1
+
       Layout.preferredHeight: Config.barHeight
       Layout.preferredWidth: height
       Layout.leftMargin: 5
@@ -58,7 +60,7 @@ Loader {
       
       RowLayout {
         Text {
-          text: root.name || root.node.name
+          text: root.name || root.node.properties['application.name']
           color: Catppuccin.text
           font.bold: root.bold
           Layout.fillWidth: true
